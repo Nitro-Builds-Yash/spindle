@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, ApiError, onOutboxChange, pendingFor } from "../api";
-import PhoneSimulator from "../components/PhoneSimulator.jsx";
+import PhoneSimulator from "../components/live/PhoneSimulator.jsx";
 import CloseModal from "../components/live/CloseModal.jsx";
 import CallSummary from "../components/live/CallSummary.jsx";
 import StageRail from "../components/live/StageRail.jsx";
@@ -11,7 +11,7 @@ import {
   speakText,
   stopSpeaking,
   createSpeechRecognizer,
-} from "../utils/speech.js";
+} from "../lib/speech.js";
 
 /** Server logs plus taps still waiting in the outbox (marked pending). */
 function mergePending(logs, callId) {
@@ -318,8 +318,8 @@ export default function LiveCall({ callId, content, onNew, onFinished, onClear, 
 
         {pending > 0 && (
           <div role="status" className="mb-4 rounded-lg2 border border-signal bg-signal-soft px-4 py-2.5 text-sm text-ink-900">
-            You're offline. {pending === 1 ? "1 tap is" : `${pending} taps are`} saved on this device
-            and will send when the connection is back. Keep going.
+            You're offline, and that's fine. {pending === 1 ? "1 tap is" : `${pending} taps are`} saved on this device
+            and will send once you're back online. Keep going.
           </div>
         )}
 
@@ -351,7 +351,7 @@ export default function LiveCall({ callId, content, onNew, onFinished, onClear, 
                   if (wordsRef.current) wordsRef.current.focus();
                 }}
                 className="w-full text-left rounded-lg2 border border-steel-200 bg-steel-50 hover:bg-white hover:border-navy-300 px-3.5 py-2.5 text-[14px] text-ink-800 leading-snug transition-colors cursor-pointer"
-                title="Click to insert this quote into 'Their Words'"
+                title="Use this as their words"
               >
                 <span>“{q}”</span>
               </button>
@@ -359,7 +359,7 @@ export default function LiveCall({ callId, content, onNew, onFinished, onClear, 
           </div>
         </div>
 
-        {/* What happened (2x2 Grid with Exact Reference Layout) */}
+        {/* What happened */}
         <div className="mt-4 pt-3.5 border-t border-steel-200/60">
           <div className="flex items-center justify-between mb-2">
             <p className="label">
@@ -377,7 +377,7 @@ export default function LiveCall({ callId, content, onNew, onFinished, onClear, 
               <p className="label">
                 Their words
               </p>
-              {/* Hands-free Voice Dictation Button */}
+              {/* Dictation */}
               <button
                 type="button"
                 onClick={toggleDictation}
@@ -402,7 +402,7 @@ export default function LiveCall({ callId, content, onNew, onFinished, onClear, 
                   <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-navy"></span>
                 </span>
               )}
-              {cueBusy ? "Gemini is thinking…" : "⚡ Ask AI cue"}
+              {cueBusy ? "Thinking of a line…" : "Suggest what to say"}
             </button>
           </div>
           <textarea
@@ -435,7 +435,7 @@ export default function LiveCall({ callId, content, onNew, onFinished, onClear, 
               <div className="flex items-center justify-between mb-1">
                 <span className="tnum font-bold text-navy text-xs flex items-center gap-1.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-navy"></span>
-                  Spoken AI Cue
+                  Try saying
                 </span>
                 <div className="flex items-center gap-1.5">
                   <button
@@ -448,10 +448,10 @@ export default function LiveCall({ callId, content, onNew, onFinished, onClear, 
                     }`}
                     title={isWhispering ? "Whispering into ear... click to stop" : "Whisper cue into earpiece via Text-to-Speech"}
                   >
-                    <span>{isWhispering ? "🔊 Whispering…" : "🔊 Whisper to Ear"}</span>
+                    <span>{isWhispering ? "🔊 Reading it out…" : "🔊 Read it to me"}</span>
                   </button>
                   <span className="tnum text-xs text-navy-700 font-semibold bg-white/90 border border-navy-200 px-1.5 py-0.2 rounded-xs">
-                    ⚡ Gemini Flash Lite
+                    Suggested by Gemini
                   </span>
                 </div>
               </div>
@@ -484,7 +484,7 @@ export default function LiveCall({ callId, content, onNew, onFinished, onClear, 
 
       </div>
 
-      {/* Side Companion Chatbot Phone Simulator */}
+      {/* Practice phone */}
       {showSim && (
         <PhoneSimulator
           stageNo={stageNo}

@@ -33,11 +33,11 @@ function loadModule() {
 function wrap(raw) {
   return {
     detectStage: (words) => raw.detectStage(words || "") || null,
-    cue: (stage, words) => ({ ...JSON.parse(raw.cue(stage, words || "")), source: "rules (on device)" }),
+    cue: (stage, words) => ({ ...JSON.parse(raw.cue(stage, words || "")), source: "quick suggestion" }),
     suggestOutcome: (logs) => raw.suggestOutcome(JSON.stringify(logs || [])),
     audit: (call, logs, outcome) => ({
       ...JSON.parse(raw.audit(JSON.stringify(call || {}), JSON.stringify(logs || []), outcome)),
-      source: "rules (on device)",
+      source: "quick suggestion",
     }),
   };
 }

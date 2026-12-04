@@ -82,27 +82,27 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col text-ink-900">
-      {/* Top Banner if Render backend is cold-starting */}
+      {/* Shown while the free Render server wakes up */}
       {wakingUp && !health && (
         <div className="bg-navy-50/90 border-b border-navy-200/80 px-4 py-2 text-center text-xs text-navy-900 flex items-center justify-center gap-2.5 backdrop-blur-xs">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-navy opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-navy"></span>
           </span>
-          <span className="tnum font-medium">Waking up the server. This can take up to 30 seconds the first time.</span>
+          <span className="tnum font-medium">Just a moment: the server is waking up. The first load can take about 30 seconds.</span>
         </div>
       )}
 
       <header className="sticky top-0 z-30 border-b border-steel-200 bg-white">
         <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-6 px-4 sm:px-6">
         <div className="flex items-baseline gap-3">
-          <span className="display text-[22px] font-extrabold text-ink-950" style={{ fontStretch: "125%" }}>
+          <span className="display text-[22px] font-extrabold text-ink-950" style={{ fontStretch: "112%" }}>
             Spindle
           </span>
-          <span className="hidden md:inline text-sm text-ink-500">Live call guide</span>
+          <span className="hidden md:inline text-sm text-ink-500">Your calling companion</span>
         </div>
 
-        {/* Central Segmented Pill Navigation: Start call | Live call | Past calls */}
+        {/* Tabs */}
         <nav className="flex h-16 items-stretch gap-1" aria-label="Sections">
           <button
             onClick={() => setView("start")}
@@ -141,7 +141,6 @@ export default function App() {
         </div>
       </header>
 
-      {/* Main Container */}
       <main className="mx-auto w-full max-w-[1240px] flex-1 px-4 sm:px-6 pb-16 pt-8">
         {view === "start" && (
           <StartCall
@@ -187,8 +186,8 @@ export default function App() {
 
       <footer className="mt-auto border-t border-steel-200 py-5 px-6">
         <div className="mx-auto max-w-[1240px] flex flex-wrap items-center justify-between gap-2 text-sm text-ink-500">
-          <span>Spindle guides a cold call to an Indian manufacturer through eight stages.</span>
-          <span>Built on 100 real call transcripts.</span>
+          <span>Made for people who call manufacturers all day.</span>
+          <span>Shaped by 100 real calls.</span>
         </div>
       </footer>
     </div>
