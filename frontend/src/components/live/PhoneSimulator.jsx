@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
-import { api } from "../api";
+import { api } from "../../api";
 import {
   speakText,
   stopSpeaking,
   createSpeechRecognizer,
-} from "../utils/speech.js";
+} from "../../lib/speech.js";
 
 const DEFAULT_STAGE_DIALOGUES = {
   1: {
@@ -143,7 +143,7 @@ export default function PhoneSimulator({
     }
   }
 
-  // Auto-advance prospect dialogue when stage changes
+  // New stage: the prospect says that stage's opening line
   const tickRef = useRef(tick);
   tickRef.current = tick;
 
@@ -200,7 +200,7 @@ export default function PhoneSimulator({
         },
       ]);
     } catch {
-      // Fallback to authentic transcript dialogue
+      // No reply from the server: use the scripted line from the transcripts
       const fallback =
         DEFAULT_STAGE_DIALOGUES[stageNo]?.prospect ||
         "Tell me what this is regarding.";
@@ -266,7 +266,7 @@ export default function PhoneSimulator({
         </button>
       </div>
 
-      {/* Chat Messages Feed */}
+      {/* Messages */}
       <div
         ref={scrollRef}
         className="flex-1 overflow-y-auto p-4 space-y-3 bg-gradient-to-b from-steel-50/60 to-white text-xs"
@@ -304,14 +304,14 @@ export default function PhoneSimulator({
                 <p className="text-[14px] leading-snug">{fill(m.text, call)}</p>
               </div>
 
-              {/* One-click quote inserter into Their words & Audio Replay */}
+              {/* Use this line as their words, or hear it again */}
               {isProspect && (
                 <div className="mt-1 flex items-center gap-3 px-1">
                   <button
                     type="button"
                     onClick={() => onInsertWords(fill(m.text, call))}
                     className="flex items-center gap-1 tnum text-xs font-bold text-navy hover:underline"
-                    title="Insert this exact quote into 'Their Words' box"
+                    title="Use this as their words"
                   >
                     Use as their words
                   </button>
@@ -344,7 +344,7 @@ export default function PhoneSimulator({
         )}
       </div>
 
-      {/* Stage-Matched Quick Pitch Pills */}
+      {/* Lines for this stage */}
       <div className="border-t border-steel-200/80 bg-steel-50/70 p-2.5">
         <p className="tnum text-xs font-bold text-steel-400 mb-1.5 px-1">
           Lines you could say
@@ -364,7 +364,7 @@ export default function PhoneSimulator({
         </div>
       </div>
 
-      {/* Chat Input Box with Voice Dictation */}
+      {/* Reply box */}
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -380,14 +380,14 @@ export default function PhoneSimulator({
               ? "bg-rose-500 text-white animate-pulse border-rose-600 shadow-xs"
               : "bg-steel-50 hover:bg-steel-100 text-ink-600 border-steel-300"
           }`}
-          title={isCallerSpeaking ? "Listening... click to stop" : "Speak your message into microphone (Speech-to-Text)"}
+          title={isCallerSpeaking ? "Listening… tap to stop" : "Speak instead of typing"}
         >
           <span className="text-xs">{isCallerSpeaking ? "🔴" : "🎤"}</span>
         </button>
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder={isCallerSpeaking ? "Listening... speak now" : "Type or click 🎤 to speak..."}
+          placeholder={isCallerSpeaking ? "Listening… go ahead" : "Type a reply, or tap the mic"}
           className="flex-1 rounded-lg border border-steel-300/90 bg-steel-50/50 px-3 py-1.5 text-xs text-ink-900 outline-none focus:border-navy focus:bg-white"
           disabled={busy}
         />

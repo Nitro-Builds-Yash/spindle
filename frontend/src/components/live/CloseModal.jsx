@@ -87,7 +87,7 @@ export default function CloseModal({ callId, call, content, logs, stageNo, onCan
       >
         <div className="flex items-center justify-between border-b border-steel-200/60 pb-3">
           <div className="flex items-center gap-3">
-            <h3 className="text-xl font-bold">Close the call</h3>
+            <h3 className="text-xl font-bold">Wrapping up</h3>
             <span className="tnum text-xs text-navy font-bold">Stage {stageNo} of 8</span>
           </div>
           <button
@@ -101,7 +101,7 @@ export default function CloseModal({ callId, call, content, logs, stageNo, onCan
           </button>
         </div>
         <p className="mt-2 text-sm text-ink-600 leading-relaxed">
-          You choose the outcome. Spindle checks it against what you tapped before saving.
+          How did it go? Pick the outcome. Spindle checks it against what you tapped before saving.
         </p>
 
         <p className="label mb-2 mt-4">Outcome</p>
@@ -173,7 +173,7 @@ export default function CloseModal({ callId, call, content, logs, stageNo, onCan
           >
             <div className="mb-1 flex items-center justify-between">
               <span className={`tnum text-xs font-bold ${audit.warning ?"text-rose-700" : "text-emerald-700"}`}>
-                {audit.warning ? "Audit: this does not match" : "Audit: consistent"}
+                {audit.warning ? "Worth a second look" : "Looks right"}
               </span>
               <span className="tnum text-xs text-ink-500">{audit.source}</span>
             </div>

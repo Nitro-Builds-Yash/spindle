@@ -31,7 +31,6 @@ from .content import (
     OUTCOME_BY_KEY,
     POSITIVE_OUTCOMES,
     STAGES_BY_NUMBER,
-    WRONG_PERSON_OUTCOMES,
 )
 
 SYSTEM = (
@@ -148,9 +147,7 @@ def _call_model(prompt: str) -> Optional[str]:
         return None
 
 
-# --------------------------------------------------------------------------- #
 # AI Cue - one line, mid call
-# --------------------------------------------------------------------------- #
 
 CUE_PROMPT = """Stage {stage_no} of 8: "{stage_name}".
 What this stage is for: {purpose}
@@ -202,7 +199,6 @@ CUE_FALLBACK = {
 def cue_fallback(stage_no: int, words: str) -> dict[str, Any]:
     """Keyword read of what the prospect said, then a line for the stage."""
     text = (words or "").lower()
-    stage = STAGES_BY_NUMBER.get(stage_no, STAGES_BY_NUMBER[1])
     suggested = stage_no
 
     if re.search(r"wrong number|no longer|left the company|does not work here|not here", text):
@@ -230,9 +226,7 @@ def cue_fallback(stage_no: int, words: str) -> dict[str, Any]:
     return {"cue": line, "source": "rules", "stage": stage_no, "suggests_stage": suggested}
 
 
-# --------------------------------------------------------------------------- #
 # Close audit - does the outcome match the call
-# --------------------------------------------------------------------------- #
 
 AUDIT_PROMPT = """A cold call just ended and the caller chose an outcome. Your job is
 to check the outcome against what the taps and the prospect's own words say, and to
@@ -273,8 +267,8 @@ def audit_fallback(call: dict[str, Any], logs: list[dict[str, Any]], outcome: st
 
     if outcome == "not_logged":
         warning = (
-            "Nothing was logged. The brief's 13 not_logged calls are the failure this "
-            "audit exists to catch."
+            "Nothing was logged on this call. Tap what happened at least at the first "
+            "stage, so the record says something."
         )
     elif positive:
         for stage_no, bad in DEAD_END_TAPS.items():

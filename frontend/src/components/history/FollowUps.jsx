@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { api } from "../api";
+import { api } from "../../api";
 
 const DUE = {
   overdue: { label: "Overdue", cls: "badge badge-bad" },
@@ -30,7 +30,7 @@ export default function FollowUps({ onCallAgain }) {
   if (!enabled) {
     return (
       <p className="rounded-lg2 border border-steel-300 bg-white px-4 py-3 text-sm text-ink-600">
-        Follow-ups are switched off until the database update in <code>migrations/002_follow_ups.sql</code> is run.
+        Follow-ups are switched off until the database update in <code>db/migrations/002_follow_ups.sql</code> is run.
       </p>
     );
   }
@@ -44,7 +44,7 @@ export default function FollowUps({ onCallAgain }) {
   return (
     <section aria-labelledby="follow-ups-title">
       <div className="mb-3 flex items-baseline justify-between">
-        <h2 id="follow-ups-title" className="text-xl font-bold text-ink-950">Follow-ups</h2>
+        <h2 id="follow-ups-title" className="text-xl font-bold text-ink-950">People to call back</h2>
         <span className="text-sm text-ink-500">
           {items.filter((f) => f.due !== "later").length} due now
         </span>

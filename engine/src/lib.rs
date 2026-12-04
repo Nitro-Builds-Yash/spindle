@@ -20,7 +20,7 @@ use std::collections::HashMap;
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 
-// ------------------------------------------------------------------ content --
+// Content
 
 #[derive(Debug, Clone, Deserialize)]
 pub struct Tap {
@@ -49,7 +49,7 @@ pub struct Content {
     pub outcomes: Vec<Outcome>,
 }
 
-// --------------------------------------------------------------- call input --
+// Call input
 
 /// The parts of a call record the rules read.
 #[derive(Debug, Clone, Default, Deserialize)]
@@ -84,7 +84,7 @@ impl LogEntry {
     }
 }
 
-// ------------------------------------------------------------------ results --
+// Results
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Cue {
@@ -101,7 +101,7 @@ pub struct Audit {
     pub source: String,
 }
 
-// -------------------------------------------------------------------- rules --
+// Rules
 
 /// Keyword groups, checked in order; the first group with a hit wins.
 /// Same phrases and order as `cue_fallback` in `backend/app/llm.py`.
@@ -352,7 +352,7 @@ impl Engine {
 
         if outcome == "not_logged" {
             warning = Some(
-                "Nothing was logged. The brief's 13 not_logged calls are the failure this audit exists to catch."
+                "Nothing was logged on this call. Tap what happened at least at the first stage, so the record says something."
                     .into(),
             );
         } else if positive {

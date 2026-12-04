@@ -333,7 +333,7 @@ OUTCOMES = [
     {
         "key": "not_logged",
         "label": "Not logged",
-        "meaning": "The caller logged nothing. This is the outcome the audit exists to reduce.",
+        "meaning": "Nothing was logged for this call.",
         "tone": "bad",
     },
 ]

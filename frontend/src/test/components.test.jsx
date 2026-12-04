@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import TapGrid from "../components/live/TapGrid.jsx";
 import StageRail from "../components/live/StageRail.jsx";
-import CallList from "../components/CallList.jsx";
+import CallList from "../components/start/CallList.jsx";
 import { DEFAULT_CONTENT } from "../data/defaultContent.js";
 
 describe("TapGrid", () => {

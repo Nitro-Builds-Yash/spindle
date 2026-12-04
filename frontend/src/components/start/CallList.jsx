@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
-import { api } from "../api";
-import { prospectsFromCsv, SAMPLE_CSV } from "../lib/csv.js";
+import { api } from "../../api";
+import { prospectsFromCsv, SAMPLE_CSV } from "../../lib/csv.js";
 
 const KEY = "spindle.callList";
 
@@ -71,7 +71,7 @@ export default function CallList({ onStart }) {
   return (
     <div>
       <div className="flex items-baseline justify-between">
-        <h2 className="text-lg font-bold text-ink-950">Call list</h2>
+        <h2 className="text-lg font-bold text-ink-950">Your call list</h2>
         {list.length > 0 && (
           <span className="tnum text-sm text-ink-500">{todo.length} of {list.length} left</span>
         )}
@@ -79,7 +79,7 @@ export default function CallList({ onStart }) {
 
       {todo.length === 0 ? (
         <p className="mt-1 text-sm text-ink-600">
-          Import a CSV of prospects and work through them one by one.{" "}
+          Got a list? Import a CSV and work through it one name at a time.{" "}
           <a className="font-semibold text-navy hover:underline" href={sampleHref} download="spindle-call-list.csv">
             Get a sample file
           </a>
