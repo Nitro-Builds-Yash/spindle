@@ -1,4 +1,4 @@
-# Spindle · Technical Architecture & Design Document
+# How Spindle works
 
 Built for the **Forward Deployed Engineer (FDE)** role at **DeepThought CultureTech Ventures Pvt Ltd** (Sainikpuri, Hyderabad).
 
@@ -23,7 +23,7 @@ flowchart LR
 
 ---
 
-## 2. Telephony State Machine
+## 2. The call as eight stages
 
 The call follows an 8-stage state machine derived from Reading 1 and verified against 100 transcripts:
 
@@ -39,7 +39,7 @@ The call follows an 8-stage state machine derived from Reading 1 and verified ag
 
 ---
 
-## 3. Storage Layer: Supabase PostgreSQL (`schema.sql`)
+## 3. Storage Layer: Supabase PostgreSQL (`db/schema.sql`)
 
 - **Normalized Stage Progression:** `call_stages` enforces `UNIQUE(call_id, stage_number)`. When a caller re-taps a stage, it updates in place rather than creating duplicate row entries.
 - **Analytical Views:**
@@ -58,7 +58,7 @@ The call follows an 8-stage state machine derived from Reading 1 and verified ag
 
 ---
 
-## 5. Enterprise CSV Export
+## 5. CSV export
 
 CRM managers and sales leaders can download complete call registries either via the UI's **Export CSV** button or directly from the API endpoint:
 ```http
