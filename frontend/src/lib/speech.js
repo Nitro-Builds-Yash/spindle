@@ -23,7 +23,7 @@ export function speakText(text, { onStart, onEnd, onError, rate = 1.0 } = {}) {
     utterance.pitch = 1.0;
 
     const voices = window.speechSynthesis.getVoices() || [];
-    // Prioritize Indian English voices (e.g. Google Indian English, Rishi, Neerja, en-IN)
+    // Prefer an Indian English voice (en-IN, Rishi, Neerja) when the browser has one
     const voice =
       voices.find((v) => v.lang === "en-IN" || v.name.toLowerCase().includes("india")) ||
       voices.find((v) => v.lang.startsWith("en-")) ||

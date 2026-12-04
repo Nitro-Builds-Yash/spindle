@@ -103,7 +103,7 @@ Four links, one sentence of thinking, your name.
       (`git ls-files | grep -i transcript` returns nothing).
 - [ ] README has the Vercel URL, the Render `/health` URL, and which LLM is used
       and for what.
-- [ ] `schema.sql` in the repo root matches what is actually in Supabase.
+- [ ] `db/schema.sql` in the repo root matches what is actually in Supabase.
 - [ ] Live app works in incognito, cold, after Render has slept.
 - [ ] Video over six minutes, on Drive, viewable without a login.
 - [ ] No transcript text pasted into the repo, the video, or the message.

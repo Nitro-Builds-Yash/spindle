@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { api } from "../api";
-import FollowUps from "../components/FollowUps.jsx";
+import FollowUps from "../components/history/FollowUps.jsx";
 
 const PAGE = 100;
 
@@ -111,7 +111,7 @@ export default function History({ content, onOpen, onNew }) {
   }, [calls, filterQuery]);
 
   if (err) return <div className="py-20 text-center text-rose-600 tnum text-sm">{err}</div>;
-  if (!calls) return <div className="py-20 text-center text-ink-500 tnum text-sm">Loading past calls…</div>;
+  if (!calls) return <div className="py-20 text-center text-ink-500 tnum text-sm">Fetching your calls…</div>;
 
   const exportCSV = async () => {
     // Server export: one source of truth, formula-escaped, and sends the token.
@@ -133,7 +133,7 @@ export default function History({ content, onOpen, onNew }) {
         <div>
                     <h1 className="text-4xl font-extrabold text-ink-950">Past calls</h1>
           <p className="text-[15px] text-ink-600 mt-2 max-w-[60ch]">
-            Every saved call, with how far it got. Open one to see what was tapped at each stage.
+            Every call you've made and how far it got. Open one to see what happened at each stage.
           </p>
         </div>
         <div className="flex items-center gap-2.5 self-start sm:self-auto">
@@ -186,7 +186,7 @@ export default function History({ content, onOpen, onNew }) {
         </div>
       </div>
 
-      {/* Search & Filter Bar */}
+      {/* Search */}
       <div className="flex items-center justify-between gap-4">
         <div className="relative flex-1 max-w-sm">
           <input
@@ -206,14 +206,16 @@ export default function History({ content, onOpen, onNew }) {
           )}
         </div>
         <span className="tnum text-sm text-ink-500">
-          {filteredCalls.length} of {calls.length} calls
+          {filteredCalls.length === calls.length
+            ? `${calls.length} ${calls.length === 1 ? "call" : "calls"}`
+            : `${filteredCalls.length} of ${calls.length} calls`}
         </span>
       </div>
 
-      {/* Reference Card List (Matches ClinicBooks Past Calls Exactly) */}
+      {/* Call list */}
       {filteredCalls.length === 0 ? (
         <div className="card p-16 text-center text-ink-500 tnum text-sm">
-          {filterQuery ? "No calls match that search." : "No calls yet. Start one with New call."}
+          {filterQuery ? "Nothing matches that search. Try a name or a company." : "No calls yet. Your first one will show up here."}
         </div>
       ) : (
         <ul className="card divide-y divide-steel-200 overflow-hidden">
@@ -240,7 +242,7 @@ export default function History({ content, onOpen, onNew }) {
                       {!live && !abandoned && outcome && <span className={toneClass[outcome.tone] || "badge"}>{outcome.label}</span>}
                     </div>
                     <p className="text-sm text-ink-500 mt-1 truncate">
-                      {c.next_step || c.ai_summary || "Nothing noted on this call."}
+                      {c.next_step || c.ai_summary || "No notes on this one."}
                     </p>
                   </div>
                   <div title={`Reached stage ${reached}: ${c.highest_stage_name}`}>

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { api } from "../api";
-import CallList from "../components/CallList.jsx";
+import CallList from "../components/start/CallList.jsx";
 
 const KINDS = [
   "mid-size private company",
@@ -41,6 +41,12 @@ const PRESETS = [
   },
 ];
 
+/** "Good morning" / "Good afternoon" / "Good evening" for the caller's local time. */
+function greeting() {
+  const h = new Date().getHours();
+  return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+}
+
 export default function StartCall({ content, hasCall, resume, onStart }) {
   const [form, setForm] = useState({
     prospect_name: "",
@@ -72,11 +78,11 @@ export default function StartCall({ content, hasCall, resume, onStart }) {
     <div className="grid grid-cols-1 gap-12 pt-4 lg:grid-cols-[minmax(0,1fr)_360px]">
       <section className="max-w-[620px]">
         <h1 className="text-4xl sm:text-[46px] font-extrabold leading-[1.05] text-ink-950">
-          Eight stages. One on screen at a time.
+          {greeting()}. Who are you calling?
         </h1>
         <p className="mt-4 text-[16px] leading-relaxed text-ink-700 max-w-[52ch]">
-          Say who you're calling and start. During the call you only tap what happened
-          and type the prospect's own words.
+          Add their name and company, then start. On the call you just tap what happened
+          and jot down what they say. Spindle keeps track of the rest.
         </p>
 
         {/* The call, drawn as its eight stops; fills once on load */}
@@ -101,19 +107,19 @@ export default function StartCall({ content, hasCall, resume, onStart }) {
             ))}
           </div>
           <p className="mt-4 border-t border-navy-700 pt-3 text-sm text-navy-200">
-            The average call in the transcripts lasts 93.5 seconds. Spindle keeps you on the right stage for all of it.
+            Most calls are over in about a minute and a half. Spindle keeps your place the whole way through.
           </p>
         </div>
 
-        {/* Quick Start Call Session */}
+        {/* Practice call */}
         <div className="mt-7 rounded-xl2 border border-steel-200 bg-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
             <div>
               <div className="text-[15px] font-bold text-ink-950">
-                Practice first
+                Want a warm-up first?
               </div>
               <p className="text-sm text-ink-600 mt-0.5">
-                Run a call with Ramesh Varma of Sri Balaji Precision, played by the practice phone.
+                Try a practice call. Ramesh Varma from Sri Balaji Precision plays the prospect.
               </p>
             </div>
           </div>
@@ -136,15 +142,15 @@ export default function StartCall({ content, hasCall, resume, onStart }) {
             }}
             disabled={busy}
           >
-            {busy ? "Opening…" : "Start practice call"}
+            {busy ? "Opening…" : "Start a practice call"}
           </button>
         </div>
 
         {hasCall && (
           <div className="mt-5 flex items-center justify-between rounded-xl2 border border-signal bg-signal-soft px-5 py-3.5 text-sm text-ink-900">
-            <span className="font-medium">You have a call in progress.</span>
+            <span className="font-medium">You still have a call open.</span>
             <button className="tnum text-xs font-bold text-navy hover:underline" onClick={resume}>
-              Go back to it
+              Pick it back up
             </button>
           </div>
         )}
@@ -239,8 +245,8 @@ export default function StartCall({ content, hasCall, resume, onStart }) {
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-ink-950">Fill from a real call</h2>
-          <p className="text-sm text-ink-500 mt-0.5 mb-3">Prospects taken from the transcripts.</p>
+          <h2 className="text-lg font-bold text-ink-950">Or start from a real call</h2>
+          <p className="text-sm text-ink-500 mt-0.5 mb-3">People from the call transcripts, ready to fill in.</p>
           <div className="space-y-2">
             {PRESETS.map((p) => (
               <button

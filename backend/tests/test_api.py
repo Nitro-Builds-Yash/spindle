@@ -154,9 +154,7 @@ def test_not_found_call():
     assert response.status_code == 404
 
 
-# --------------------------------------------------------------------------- #
 # Hardening: auth, CSV injection, LLM deadline / failure reporting
-# --------------------------------------------------------------------------- #
 
 def test_access_token_enforced(monkeypatch):
     monkeypatch.setenv("SPINDLE_ACCESS_TOKEN", "s3cret")
@@ -232,11 +230,10 @@ def test_llm_respects_deadline(monkeypatch):
     assert time.monotonic() - start < 1.0
 
 
-# --------------------------------------------------------------------------- #
 # Abandoned calls, stats, follow-ups, rate limit, paging
-# --------------------------------------------------------------------------- #
 
-from app import main as main_mod  # noqa: E402
+from app import calls as calls_mod  # noqa: E402
+from app import security as security_mod  # noqa: E402
 
 
 def _new_call(name="Test Prospect"):
@@ -246,12 +243,12 @@ def _new_call(name="Test Prospect"):
 
 def test_stale_call_is_abandoned_and_kept_out_of_funnel():
     cid = _new_call("Stale Sam")
-    main_mod.store.update_call(cid, {"started_at": "2020-01-01T00:00:00+00:00"})
+    calls_mod.store.update_call(cid, {"started_at": "2020-01-01T00:00:00+00:00"})
     before = client.get("/api/stats").json()
-    main_mod.sweep_abandoned(force=True)
+    calls_mod.sweep_abandoned(force=True)
     call = client.get(f"/api/calls/{cid}").json()["call"]
     assert call["status"] == "dropped" and call["outcome"] == "not_logged"
-    assert call["audit_warning"] == main_mod.ABANDONED_NOTE
+    assert call["audit_warning"] == calls_mod.ABANDONED_NOTE
     after = client.get("/api/stats").json()
     assert after["abandoned"] >= 1
     assert sum(after["ended_by_stage"].values()) == sum(before["ended_by_stage"].values())
@@ -259,7 +256,7 @@ def test_stale_call_is_abandoned_and_kept_out_of_funnel():
 
 def test_recent_call_is_not_abandoned():
     cid = _new_call()
-    main_mod.sweep_abandoned(force=True)
+    calls_mod.sweep_abandoned(force=True)
     assert client.get(f"/api/calls/{cid}").json()["call"]["status"] == "in_progress"
 
 
@@ -289,10 +286,10 @@ def test_follow_up_requires_timezone():
 
 def test_ai_rate_limit(monkeypatch):
     monkeypatch.setenv("AI_RATE_PER_MINUTE", "3")
-    main_mod._ai_hits.clear()
+    security_mod._ai_hits.clear()
     codes = [client.post("/api/ai/cue", json={"stage_number": 1}).status_code for _ in range(4)]
     assert codes == [200, 200, 200, 429]
-    main_mod._ai_hits.clear()
+    security_mod._ai_hits.clear()
 
 
 def test_list_calls_offset_pages():
@@ -340,9 +337,7 @@ def test_supabase_store_chunks_and_pages():
     assert store.follow_ups() == []
 
 
-# --------------------------------------------------------------------------- #
 # Bug fixes: practice-phone name, live audit duration, empty next step
-# --------------------------------------------------------------------------- #
 
 def test_practice_phone_uses_the_real_prospect_name(monkeypatch):
     monkeypatch.delenv("LLM_API_KEY", raising=False)
@@ -354,7 +349,7 @@ def test_practice_phone_uses_the_real_prospect_name(monkeypatch):
 def test_pre_close_audit_uses_time_so_far(monkeypatch):
     monkeypatch.delenv("LLM_API_KEY", raising=False)
     cid = _new_call()
-    main_mod.store.update_call(cid, {"started_at": "2020-01-01T00:00:00+00:00"})
+    calls_mod.store.update_call(cid, {"started_at": "2020-01-01T00:00:00+00:00"})
     for n, tap in [(1, "right_person"), (5, "named_need"), (7, "named_time")]:
         client.post(f"/api/calls/{cid}/stage-log", json={"stage_number": n, "what_happened": tap, "prospect_words": "need help"})
     r = client.post(f"/api/calls/{cid}/audit", json={"outcome": "next_step_agreed", "next_step": "Thu 4pm call"})

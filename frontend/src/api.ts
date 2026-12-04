@@ -1,12 +1,12 @@
 // Typed client for the Spindle API.
 //
 // Two jobs beyond fetch():
-//  * the shared access token (SPINDLE_ACCESS_TOKEN) — typed once, kept in this
+//  * the shared access token (SPINDLE_ACCESS_TOKEN): typed once, kept in this
 //    browser only, never built into the bundle;
-//  * an outbox for stage taps — if the network drops mid-call (or Render is
+//  * an outbox for stage taps: if the network drops mid-call (or Render is
 //    waking up), taps are kept in localStorage and sent when it comes back.
 
-// ---------------------------------------------------------------- types ----
+// Types
 export type Tone = "good" | "ok" | "bad";
 export type CallStatus = "in_progress" | "completed" | "dropped";
 
@@ -52,7 +52,7 @@ export interface Health {
 }
 export interface SaveStageResult { log?: StageLog; call?: Call; stage_logs?: StageLog[]; queued?: boolean }
 
-// ----------------------------------------------------------------- base ----
+// Base
 const isLocal =
   typeof window !== "undefined" &&
   ["localhost", "127.0.0.1"].includes(window.location.hostname);
@@ -105,7 +105,7 @@ async function call(path: string, options: RequestInit = {}, retried = false): P
   if (!res.ok) {
     let detail = res.statusText;
     try { detail = (await res.json()).detail || detail; } catch { /* keep statusText */ }
-    // 502/503/504: Render is asleep or restarting — treat like offline.
+    // 502/503/504: Render is asleep or restarting: treat like offline.
     throw new ApiError(String(detail), res.status, res.status >= 502 && res.status <= 504);
   }
   return res;
@@ -123,7 +123,7 @@ async function download(path: string, filename: string): Promise<void> {
   URL.revokeObjectURL(url);
 }
 
-// --------------------------------------------------------------- outbox ----
+// Outbox
 interface OutboxItem { callId: string; body: StageLogBody; at: number }
 type Listener = (pending: number) => void;
 const listeners = new Set<Listener>();
@@ -174,7 +174,7 @@ if (typeof window !== "undefined") {
   setInterval(() => { if (readOutbox().length) void flushOutbox(); }, 15000);
 }
 
-// ------------------------------------------------------------------ api ----
+// Public API
 export const api = {
   base: BASE,
   health: () => json<Health>("/health"),

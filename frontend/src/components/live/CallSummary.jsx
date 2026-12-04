@@ -1,5 +1,12 @@
 import React, { useEffect } from "react";
 
+// A word from a colleague after the call, matched to how it went.
+const CHEER = {
+  good: "Nice one. That call is saved.",
+  ok: "Saved. Worth a follow-up.",
+  bad: "Saved. Not every call lands, on to the next.",
+};
+
 const TONE = { good: "badge badge-good", ok: "badge badge-ok", bad: "badge badge-bad" };
 
 function duration(s) {
@@ -22,7 +29,7 @@ export default function CallSummary({ call, content, onNew, onFinished }) {
   return (
     <div className="mx-auto max-w-[560px] overflow-hidden rounded-xl2 bg-white shadow-float">
       <div className="bg-navy-900 px-7 pt-6 pb-5 text-white">
-        <p className="text-sm text-navy-200">Call saved{call.company_name ? `, ${call.company_name}` : ""}</p>
+        <p className="text-sm text-navy-200">{CHEER[outcome?.tone] || "Call saved."}</p>
         <h1 className="mt-1 text-[26px] font-extrabold leading-tight">{call.prospect_name || "Unknown prospect"}</h1>
         <div className="mt-3 flex flex-wrap items-center gap-2 text-sm text-navy-200">
           <span className={TONE[outcome?.tone] || "badge"}>{outcome?.label || call.outcome}</span>
@@ -61,7 +68,7 @@ export default function CallSummary({ call, content, onNew, onFinished }) {
             See it in past calls
           </button>
           <button className="btn-primary" onClick={onNew} title="Esc">
-            Start the next call
+            Next call
           </button>
         </div>
       </div>

@@ -68,7 +68,7 @@ CREATE INDEX IF NOT EXISTS idx_logs_call ON call_stage_logs(call_id);
 """
 
 # Columns added after the first release; SQLite files created earlier get them
-# with ALTER TABLE, Supabase needs migrations/002_follow_ups.sql.
+# with ALTER TABLE, Supabase needs db/migrations/002_follow_ups.sql.
 LATE_COLUMNS = {"follow_up_at": "TEXT", "follow_up_done": "INTEGER NOT NULL DEFAULT 0"}
 LIGHT_FIELDS = "id,status,highest_stage_reached,outcome,audit_warning,started_at"
 PAGE = 1000
@@ -260,7 +260,7 @@ class SupabaseStore:
 
     @property
     def has_follow_ups(self) -> bool:
-        """Whether migrations/002_follow_ups.sql has been run on the project.
+        """Whether db/migrations/002_follow_ups.sql has been run on the project.
 
         Checked lazily, never at import: a network blip while the server starts
         must not stop it from starting. Unknown (unreachable) counts as False and
